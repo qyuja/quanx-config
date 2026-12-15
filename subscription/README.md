@@ -26,6 +26,8 @@ GitHub Actions 每天北京时间 05:00 同步上游，push 执行检查。服�
 
 修改个人 DNS、任务等设置时编辑仓库外的 `private/main.conf`；修改资源选择时编辑仓库的 `profiles/blackmatrix7.json` 并重新生成。修改运行工具时，审核后另行更新服务器 `bin/`。
 
+个人规则可保存为仓库外的 `.list` 文件，在 `settings.json` 的 `private_filters` 中按文件名指定路径，例如 `{"Reader.list": "/opt/projects/quanx-subscription/private/Reader.list"}`。发布时生成 `private-filters/Reader.list`，文件内容变化会触发新的原子发布。个人配置的 `[filter_remote]` 在受管理区块外引用 `https://raw.githubusercontent.com/qyuja/quanx-config/master/private-filters/Reader.list`，发布器会替换为私有订阅地址；用 `tag` 命名分组、`force-policy` 指定策略。私有清单及实际配置均不提交到 Git。
+
 ## 导出与发布
 
 `tools/export_nodes.py` 只读实际 sing-box 配置，导出原生 VLESS/REALITY 和 AnyTLS 节点，不改代理服务。REALITY 私钥只用于推导客户端公钥，TLS 私钥不进入输出。节点条目含连接凭据，只能写到私有文件或经加密 SSH 传输。

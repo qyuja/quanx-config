@@ -26,6 +26,7 @@
     {"path": "rule/QuantumultX/Telegram/Telegram.list", "tag": "Telegram", "policy": "全球加速"},
     {"path": "rule/QuantumultX/GlobalMedia/GlobalMedia.list", "tag": "国际媒体", "policy": "国际媒体"},
     {"path": "rule/QuantumultX/Apple/Apple.list", "tag": "苹果服务", "policy": "苹果服务"},
+    {"path": "rule/QuantumultX/Google/Google.list", "tag": "Google", "policy": "Google"},
     {"path": "rule/QuantumultX/Global/Global.list", "tag": "全球加速", "policy": "全球加速", "exclude": ["rule/QuantumultX/Binance/Binance.list"]},
     {"path": "rule/QuantumultX/ChinaMax/ChinaMax_No_IPv6.list", "tag": "国内网站", "policy": "direct"}
   ],

@@ -111,6 +111,18 @@ def main_configuration(repository, config, private_config=None):
     return private
 
 
+def private_filters(settings, repository):
+    resources = {}
+    for name, source in settings.get("private_filters", {}).items():
+        if not re.fullmatch(r"[A-Za-z0-9_-]+\.list", name):
+            raise ValueError("Private filter names must be plain .list filenames")
+        path = Path(source).resolve()
+        if path == repository or repository in path.parents:
+            raise ValueError("Private filters must remain outside the Git checkout")
+        resources[f"private-filters/{name}"] = path.read_text()
+    return resources
+
+
 def publish(settings, node_files):
     repository = Path(settings["repository"]).resolve()
     destination = Path(settings["destination"]).resolve()
@@ -128,6 +140,7 @@ def publish(settings, node_files):
         raise ValueError("Repository has local modifications; refusing to publish")
     revision = subprocess.check_output(["git", "-C", str(repository), "rev-parse", "HEAD"], text=True).strip()
     config_text = main_configuration(repository, config, settings.get("private_config"))
+    filters = private_filters(settings, repository)
     node_placeholder = "https://example.invalid/quanx/nodes.conf"
     if config_text.count(node_placeholder) != 1:
         raise ValueError("Main configuration must contain exactly one self-hosted node subscription")
@@ -137,6 +150,10 @@ def publish(settings, node_files):
         "base_sha256": hashlib.sha256(base.encode()).hexdigest(),
         "config_sha256": hashlib.sha256(config_text.encode()).hexdigest(),
     }
+    if filters:
+        identity["private_filters_sha256"] = {
+            name: hashlib.sha256(content.encode()).hexdigest() for name, content in sorted(filters.items())
+        }
     state = current / ".publication.json"
     if state.exists() and json.loads(state.read_text()) == identity:
         return False
@@ -145,6 +162,7 @@ def publish(settings, node_files):
     raw_base = profile["raw_base"]
     rendered = {config: config_text.replace(raw_base, base).replace(node_placeholder, base + "nodes.conf"),
                 "nodes.conf": nodes}
+    rendered.update(filters)
     for path in sorted((repository / "quantumultx").rglob("*")):
         if path.is_file():
             rendered[path.relative_to(repository).as_posix()] = path.read_text().replace(raw_base, base)

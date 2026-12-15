@@ -25,6 +25,7 @@
 | [rule/QuantumultX/Telegram/Telegram.list](https://raw.githubusercontent.com/qyuja/quanx-config/master/rule/QuantumultX/Telegram/Telegram.list) | 40 | 全球加速 | 启用 |
 | [rule/QuantumultX/GlobalMedia/GlobalMedia.list](https://raw.githubusercontent.com/qyuja/quanx-config/master/rule/QuantumultX/GlobalMedia/GlobalMedia.list) | 2341 | 国际媒体 | 启用 |
 | [rule/QuantumultX/Apple/Apple.list](https://raw.githubusercontent.com/qyuja/quanx-config/master/rule/QuantumultX/Apple/Apple.list) | 1880 | 苹果服务 | 启用 |
+| [rule/QuantumultX/Google/Google.list](https://raw.githubusercontent.com/qyuja/quanx-config/master/rule/QuantumultX/Google/Google.list) | 711 | Google | 启用 |
 | [quantumultx/filter/Global/Global.list](https://raw.githubusercontent.com/qyuja/quanx-config/master/quantumultx/filter/Global/Global.list) | 36005 | 全球加速 | 启用 |
 | [rule/QuantumultX/ChinaMax/ChinaMax_No_IPv6.list](https://raw.githubusercontent.com/qyuja/quanx-config/master/rule/QuantumultX/ChinaMax/ChinaMax_No_IPv6.list) | 118802 | direct | 启用 |
 | [rewrite/QuantumultX/AdvertisingScript/AdvertisingScript.list](https://raw.githubusercontent.com/qyuja/quanx-config/master/rewrite/QuantumultX/AdvertisingScript/AdvertisingScript.list) | 11 | reject | 关闭 |
@@ -317,7 +318,6 @@
 | [rule/QuantumultX/GlobalScholar/GlobalScholar.list](https://raw.githubusercontent.com/qyuja/quanx-config/master/rule/QuantumultX/GlobalScholar/GlobalScholar.list) | 230 | 兜底分流 | 关闭 |
 | [rule/QuantumultX/GlobalSign/GlobalSign.list](https://raw.githubusercontent.com/qyuja/quanx-config/master/rule/QuantumultX/GlobalSign/GlobalSign.list) | 13 | 兜底分流 | 关闭 |
 | [rule/QuantumultX/Gog/Gog.list](https://raw.githubusercontent.com/qyuja/quanx-config/master/rule/QuantumultX/Gog/Gog.list) | 4 | 兜底分流 | 关闭 |
-| [rule/QuantumultX/Google/Google.list](https://raw.githubusercontent.com/qyuja/quanx-config/master/rule/QuantumultX/Google/Google.list) | 711 | 兜底分流 | 关闭 |
 | [rule/QuantumultX/GoogleDrive/GoogleDrive.list](https://raw.githubusercontent.com/qyuja/quanx-config/master/rule/QuantumultX/GoogleDrive/GoogleDrive.list) | 8 | 兜底分流 | 关闭 |
 | [rule/QuantumultX/GoogleEarth/GoogleEarth.list](https://raw.githubusercontent.com/qyuja/quanx-config/master/rule/QuantumultX/GoogleEarth/GoogleEarth.list) | 16 | 兜底分流 | 关闭 |
 | [rule/QuantumultX/GoogleFCM/GoogleFCM.list](https://raw.githubusercontent.com/qyuja/quanx-config/master/rule/QuantumultX/GoogleFCM/GoogleFCM.list) | 41 | 兜底分流 | 关闭 |

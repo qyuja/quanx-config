@@ -151,6 +151,34 @@ class PublishTests(unittest.TestCase):
         self.assertFalse(publisher.publish(self.settings, [self.nodes]))
         self.assertEqual((self.root / "current").resolve(), target)
 
+    def test_private_filter_changes_publish_an_immutable_snapshot(self):
+        private = self.root / "Reader.list"
+        private.write_text("host-suffix, example.org, direct\n")
+        self.settings["private_filters"] = {"Reader.list": str(private)}
+        publisher.publish(self.settings, [self.nodes])
+        current = self.root / "current"
+        previous = current.resolve()
+        published = previous / "private-filters/Reader.list"
+        self.assertEqual(published.read_text(), private.read_text())
+        self.assertEqual(published.stat().st_mode & 0o777, 0o640)
+        self.assertFalse(publisher.publish(self.settings, [self.nodes]))
+        private.write_text("host-suffix, changed.example.org, direct\n")
+        self.assertNotEqual(published.read_text(), private.read_text())
+        self.assertTrue(publisher.publish(self.settings, [self.nodes]))
+        self.assertEqual((current / "private-filters/Reader.list").read_text(), private.read_text())
+        self.assertFalse((self.repo / "Reader.list").exists())
+
+    def test_invalid_or_missing_private_filters_preserve_last_good_release(self):
+        publisher.publish(self.settings, [self.nodes])
+        previous = (self.root / "current").resolve()
+        for name, path, error in (("../Reader.list", self.nodes, ValueError),
+                                  ("Reader.list", self.repo / "rule/one.list", ValueError),
+                                  ("Reader.list", self.root / "missing.list", FileNotFoundError)):
+            self.settings["private_filters"] = {name: str(path)}
+            with self.assertRaises(error):
+                publisher.publish(self.settings, [self.nodes])
+            self.assertEqual((self.root / "current").resolve(), previous)
+
     def test_private_configuration_stays_outside_git_and_tracks_changes(self):
         private = self.root / "personal.conf"
         text = (self.repo / "main.conf").read_text()
